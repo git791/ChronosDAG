@@ -1,0 +1,14 @@
+{
+  "pythonVersion": "3.13",
+  "pythonPlatform": "Windows",
+  "pythonPath": "C:/Users/moham/AppData/Local/Programs/Python/Python313/python.exe",
+  "typeCheckingMode": "basic",
+  "reportMissingModuleSource": "none",
+  "extraPaths": [
+    ".",
+    "C:/Users/moham/AppData/Local/Programs/Python/Python313/Lib/site-packages"
+  ],
+  "exclude": [
+    "**/__pycache__"
+  ]
+}

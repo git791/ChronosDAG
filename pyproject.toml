@@ -1,0 +1,19 @@
+[tool.pytest.ini_options]
+testpaths    = ["tests"]
+python_files = ["test_*.py"]
+python_classes  = ["Test*"]
+python_functions = ["test_*"]
+addopts      = "-v --tb=short"
+# Ensures 'from engine import …' works in tests without installing the package
+pythonpath   = ["."]
+
+# ── Pyright / Pylance (VS Code) ───────────────────────────────────────────────
+# Points the IDE at the system Python that has pytest installed so the
+# "Cannot find module `pytest`" error disappears from the Problems panel.
+[tool.pyright]
+pythonVersion        = "3.13"
+pythonPlatform       = "Windows"
+pythonPath           = "C:/Users/moham/AppData/Local/Programs/Python/Python313/python.exe"
+venvPath             = "."          # no virtualenv — use system interpreter
+typeCheckingMode     = "basic"
+reportMissingModuleSource = "none"

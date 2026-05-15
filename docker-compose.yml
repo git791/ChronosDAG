@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  acdag-benchmark:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: acdag-engine:latest
+    container_name: acdag_benchmark
+    command: python benchmark.py
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: "no"
+    mem_limit: 500m        # ≤500MB per PRD memory footprint requirement
+    cpus: "1.0"
+    healthcheck:
+      test: >
+        python -c "from engine import ContextEngine; from ingest import healthcheck; print(healthcheck(ContextEngine()))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  acdag-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: acdag-engine:latest
+    container_name: acdag_test
+    command: python -m pytest tests/ -v --tb=short
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: "no"
+    mem_limit: 500m
+    depends_on:
+      - acdag-benchmark
